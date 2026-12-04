@@ -77,7 +77,10 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install Qt system libraries
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends $QT_APT_PACKAGES
+        run: |
+          read -r -a qt_packages <<< "$QT_APT_PACKAGES"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "${qt_packages[@]}"
       - name: Install package with test extra
         run: python -m pip install ".[test]"
       - name: Run test suite from source (offscreen, temp data under runner.temp)
@@ -160,7 +163,10 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install Qt system libraries
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends $QT_APT_PACKAGES
+        run: |
+          read -r -a qt_packages <<< "$QT_APT_PACKAGES"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "${qt_packages[@]}"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.build.outputs.artifact_id }}
@@ -205,7 +211,10 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install Qt system libraries
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends $QT_APT_PACKAGES
+        run: |
+          read -r -a qt_packages <<< "$QT_APT_PACKAGES"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "${qt_packages[@]}"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.build.outputs.artifact_id }}
