@@ -1,10 +1,10 @@
 # Referenz – Dynamic Icon Engine
 
-*English summary: API and format reference of `dynamic_icon_engine` 0.2.1 (German). Every entry
+*English summary: API and format reference of `dynamic_icon_engine` 1.0.0 (German). Every entry
 is checked against `src/` and `tests/` by [`tools/check_reference.py`](tools/check_reference.py)
 using [`api_inventory.json`](api_inventory.json).*
 
-Stand: Quellbasis 0.2.1 (lokal qualifizierter Kandidat, **nicht** veröffentlicht).
+Stand: Quellbasis 1.0.0 (lokal qualifizierter Kandidat, **nicht** veröffentlicht).
 Paketname `dynamic-icon-engine`, Importname `dynamic_icon_engine`, Python `>=3.12`,
 `PySide6>=6.8,<7`.
 
@@ -131,7 +131,7 @@ Referenzseite anpassen → Skript muss mit Exitcode `0` enden.
 
 ## Abdeckung und Lücken
 
-Stand dieses Dokuments (Ausgabe des Prüfskripts auf Basis 0.2.1):
+Stand dieses Dokuments (Ausgabe des Prüfskripts auf Basis 1.0.0):
 
 - 28/28 Exporte dokumentiert und gegen den Quelltext geprüft; 28/28 mit Testbeleg.
 - 52/52 öffentliche Mitglieder mit Testbeleg. Die früheren 13 `test_gap`-Einträge wurden durch

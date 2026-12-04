@@ -6,7 +6,7 @@ Versionsnummern folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 Bisher ist keine Version veröffentlicht. Alle Einträge beschreiben lokale Stände.
 
-## [0.2.1] – 04.12.2026, lokaler Kandidat, nicht veröffentlicht
+## [1.0.0] – 04.12.2026, lokaler Kandidat, nicht veröffentlicht
 
 - Release: GitHub-Ziel `marcosudau-qt/dynamic-icon-engine`. Der manuelle Workflow qualifiziert den festgelegten Default-Branch-Commit samt Wheel und sdist vor der Tag-Erzeugung. Dry Run ohne Tag/Upload; Freigabe an Version und Commit gebunden.
 
@@ -30,7 +30,7 @@ Bisher ist keine Version veröffentlicht. Alle Einträge beschreiben lokale Stä
 - **Provenienz:** Das ausgelieferte Manifest nennt keine internen Quell-/Hostpfade mehr,
   sondern neutrale Angaben zu den privaten Originalen; Maskenpixel und Dateihashes bleiben
   unverändert.
-- **Dokumentation:** Anwender-, Entwickler- und Referenzdoku auf 0.2.1 und MIT aktualisiert;
+- **Dokumentation:** Anwender-, Entwickler- und Referenzdoku auf 1.0.0 und MIT aktualisiert;
   die 13 früheren `test_gap`-Einträge sind durch semantische Tests belegt.
 - **Paketierung:** `MANIFEST.in` liefert Doku, Beispiele, Tests sowie benötigte `scripts/` und
   `tools/` im sdist; private Originale/Arbeitsakten bleiben ausgeschlossen.

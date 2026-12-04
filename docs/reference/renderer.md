@@ -91,7 +91,7 @@ Fehler beider Render-Methoden: `InvalidAppearanceError` (Erscheinungsbild), `Val
 Ganzzahl), `RuntimeError` (`render_icon` ohne `QGuiApplication` bzw. außerhalb ihres Threads),
 `GraphicSetError` (Größe zu klein für den Sicherheitsabstand).
 
-> **Behoben in 0.2.1 (DIE-RV01):** Die Vordergrundmaske wird jetzt *vor* dem Öffnen des
+> **Behoben in 1.0.0 (DIE-RV01):** Die Vordergrundmaske wird jetzt *vor* dem Öffnen des
 > `QPainter` aufgelöst; jede Paint-Device-Freigabe erfolgt über `try/finally`. Eine zu kleine
 > Größe (mit Standardset: `1` oder `2`) liefert weiterhin eine fangbare `GraphicSetError`,
 > aber der Prozess endet nicht mehr mit einem Qt-Fatal-Fehler. Regressionstests laufen in

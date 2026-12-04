@@ -26,7 +26,7 @@ Grundsätze, wie sie der Code umsetzt:
 | Programmierfehler | `ValueError`, `TypeError`, `RuntimeError` | falsche Konstruktorargumente, falscher Thread, keine `QGuiApplication` | Code korrigieren |
 
 Die letzte Zeile ist bewusst kein Widerspruch mehr: Der Docstring von `errors.py` beschreibt
-seit 0.2.1 ausdrücklich, dass Programmier- und Umgebungsfehler eingebaute Typen verwenden. Die
+seit 1.0.0 ausdrücklich, dass Programmier- und Umgebungsfehler eingebaute Typen verwenden. Die
 vollständige Liste steht in der
 [Fehlerreferenz](../reference/errors.md#fehler-außerhalb-der-hierarchie)
 ([Offene Verträge](offene-vertraege.md), A4).

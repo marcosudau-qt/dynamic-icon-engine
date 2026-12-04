@@ -10,9 +10,8 @@ Qt-Signal aus.
 declarative appearance (background colour, symbol colour, optional extension layer, background
 opacity animation) and publishes them via a Qt signal. The detailed documentation is in German.*
 
-> **Status:** Version 0.2.1 ist ein lokal qualifizierter Veröffentlichungskandidat unter der
-> MIT-Lizenz. Das Paket ist **noch nicht veröffentlicht** (nicht auf PyPI); die tatsächliche
-> Veröffentlichung ist ein separater, ausdrücklich manueller Schritt.
+> **Version 1.0.0:** erste oeffentliche Version unter MIT.
+> Installation: `pip install dynamic-icon-engine`.
 
 ## Funktionsumfang
 
@@ -53,7 +52,7 @@ py -3.12 -m venv .venv
 ```
 
 Ein bereits gebautes Wheel wird genauso installiert:
-`.venv\Scripts\python.exe -m pip install dynamic_icon_engine-0.2.1-py3-none-any.whl`.
+`.venv\Scripts\python.exe -m pip install dynamic_icon_engine-1.0.0-py3-none-any.whl`.
 Erst nach einer Veröffentlichung wird `pip install dynamic-icon-engine` möglich sein.
 Details, Linux/macOS-Befehle und Prüfung der Installation:
 [docs/user-guide/installation.md](docs/user-guide/installation.md).

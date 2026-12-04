@@ -2,7 +2,7 @@
   "schema": "dynamic-icon-engine.api-inventory",
   "schema_version": 1,
   "package": "dynamic_icon_engine",
-  "source_version": "0.2.1",
+  "source_version": "1.0.0",
   "source_baseline_commit": "56118ab7f0db72a07d3f0d71a1b9676814e924f0",
   "status_levels": {
     "public": "in dynamic_icon_engine.__all__; dokumentierter Vertrag dieser Version",

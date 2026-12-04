@@ -87,6 +87,6 @@ Setzen gibt `False` zurück.
   reine Luminanzkontraste. Eine Eignung für Farbfehlsichtige wird nicht zugesagt.
 - **Plattformen:** entwickelt und geprüft unter Windows; andere Plattformen sind nicht
   gesondert geprüft.
-- **Veröffentlichung:** Version 0.2.1 ist ein lokaler Kandidat und noch nicht veröffentlicht.
+- **Veröffentlichung:** Version 1.0.0 ist ein lokaler Kandidat und noch nicht veröffentlicht.
 
 Zurück zum [Benutzerhandbuch](index.md).

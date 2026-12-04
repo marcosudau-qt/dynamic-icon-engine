@@ -5,7 +5,7 @@ PySide6-Anwendung ein Tray-Icon, ein Fenstericon oder ein anderes `QIcon` dynami
 wollen. Grundkenntnisse in Python und Qt (Anwendung, Signale/Slots, Ereignisschleife) werden
 vorausgesetzt.
 
-> Version 0.2.1 ist ein lokaler Veröffentlichungskandidat und noch nicht veröffentlicht.
+> Version 1.0.0 ist ein lokaler Veröffentlichungskandidat und noch nicht veröffentlicht.
 
 ## Die Grundidee in einem Satz
 

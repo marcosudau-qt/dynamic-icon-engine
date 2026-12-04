@@ -9,11 +9,7 @@
 | Weitere Abhängigkeiten | keine (nur Standardbibliothek) |
 | Plattform | entwickelt und geprüft unter Windows; andere Plattformen nicht gesondert geprüft |
 
-## Aktuell: lokale Installation
-
-Version 0.2.1 ist **noch nicht auf PyPI** veröffentlicht. Installiert wird deshalb aus dem
-Quellverzeichnis (dem Ordner mit `pyproject.toml`) oder aus einem lokal gebauten Wheel – immer
-in eine eigene virtuelle Umgebung.
+## Installation aus dem Quellverzeichnis
 
 Windows (PowerShell), im Quellverzeichnis:
 
@@ -34,14 +30,14 @@ python3.12 -m venv .venv
 Aus einem vorhandenen Wheel:
 
 ```powershell
-.venv\Scripts\python.exe -m pip install pfad\zu\dynamic_icon_engine-0.2.1-py3-none-any.whl
+.venv\Scripts\python.exe -m pip install pfad\zu\dynamic_icon_engine-1.0.0-py3-none-any.whl
 ```
 
 Wie ein Wheel gebaut wird, beschreibt das [Entwicklerhandbuch](../developer-guide/index.md).
 
 Für die Arbeit in einem eigenen Projekt kann die Abhängigkeit auf das lokale Verzeichnis oder
 Wheel zeigen, z. B. in einer `requirements.txt`:
-`dynamic-icon-engine @ file:///C:/pfad/zu/dynamic_icon_engine-0.2.1-py3-none-any.whl`.
+`dynamic-icon-engine @ file:///C:/pfad/zu/dynamic_icon_engine-1.0.0-py3-none-any.whl`.
 
 ## Später: Installation von PyPI
 
@@ -59,7 +55,7 @@ Bis dahin schlägt dieser Befehl fehl bzw. findet kein passendes Paket.
 .venv\Scripts\python.exe -c "import dynamic_icon_engine as e; print(e.__version__)"
 ```
 
-Erwartete Ausgabe: `0.2.1`.
+Erwartete Ausgabe: `1.0.0`.
 
 Ohne Fenster lässt sich prüfen, ob auch das mitgelieferte Grafikset gefunden wird:
 

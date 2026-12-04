@@ -42,7 +42,7 @@ Manifest, unsicherer Dateiname (absolut, `..`, Laufwerksangabe, Unterverzeichnis
 
 ## Fehler außerhalb der Hierarchie
 
-Der Modul-Docstring von `errors.py` beschreibt seit 0.2.1 ausdrücklich, dass **nicht** jeder
+Der Modul-Docstring von `errors.py` beschreibt seit 1.0.0 ausdrücklich, dass **nicht** jeder
 bewusst ausgelöste Fehler von `DynamicIconEngineError` abstammt. Programmier- und
 Umgebungsfehler verwenden die eingebauten Typen:
 
@@ -56,7 +56,7 @@ Umgebungsfehler verwenden die eingebauten Typen:
 | `IconController(...)` ohne `QGuiApplication`, außerhalb des GUI-Threads; Methodenaufruf aus anderem Thread | `RuntimeError` |
 | `IconController(...)`: `frame_interval_ms` ungültig; `graphic_set` widerspricht `renderer` | `ValueError` |
 
-Behobene Randfälle (0.2.1): Falsche Bildtypen im `GraphicSet`-Konstruktor und Unicode-Ziffern
+Behobene Randfälle (1.0.0): Falsche Bildtypen im `GraphicSet`-Konstruktor und Unicode-Ziffern
 als Größenschlüssel im Manifest ergeben jetzt `GraphicSetError`; `unhashable in
 AnimationRegistry` liefert `False` statt `TypeError` (DIE-RV02/A3/A5/A6).
 

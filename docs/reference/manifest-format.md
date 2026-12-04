@@ -60,6 +60,6 @@ Provenienzentscheidung siehe [Grafikset und Provenienz](../developer-guide/grafi
 ## Bewusste Toleranzen und behobene Abweichungen
 
 - Größenschlüssel müssen ASCII-Dezimalziffern sein. Unicode-Ziffern (z. B. `"²"` oder `"٢"`)
-  werden seit 0.2.1 als `GraphicSetError` abgewiesen (DIE-RV02/A3).
+  werden seit 1.0.0 als `GraphicSetError` abgewiesen (DIE-RV02/A3).
 - `name` und `description` werden weiterhin bewusst tolerant mit `str(...)` übernommen (`123`
   wird zu `"123"`); das ist dokumentiert und kein Formatfehler.

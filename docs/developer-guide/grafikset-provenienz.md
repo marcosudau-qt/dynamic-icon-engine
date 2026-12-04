@@ -111,7 +111,7 @@ MIT-Freigabe dieses Projekts einschließlich der 15 daraus abgeleiteten Masken:
 ## Neutralität und Host-Begriffe
 
 Der Kern (`src/dynamic_icon_engine/*.py`) darf keine Host-Fachbegriffe enthalten;
-`test_core_has_no_domain_terms` prüft das mit einem festen Wortmuster. Seit 0.2.1 prüft
+`test_core_has_no_domain_terms` prüft das mit einem festen Wortmuster. Seit 1.0.0 prüft
 `test_bundled_manifest_and_resource_names_have_no_domain_terms` zusätzlich das ausgelieferte
 Manifest und die Ressourcennamen. Interne Quellpfade und Host-Begriffe sind damit aus dem
 öffentlichen Paket entfernt. Das Testlabor (`testlab/`) bleibt bewusst eine Demo mit

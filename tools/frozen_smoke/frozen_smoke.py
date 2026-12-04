@@ -2,7 +2,7 @@
 
 Build in a venv where the wheel and PyInstaller are installed (``--paths src`` is not
 enough: ``--collect-data`` needs the installed package):
-    <venv>\\Scripts\\pip install dist\\dynamic_icon_engine-0.2.1-py3-none-any.whl pyinstaller
+    <venv>\\Scripts\\pip install dist\\dynamic_icon_engine-1.0.0-py3-none-any.whl pyinstaller
     <venv>\\Scripts\\pyinstaller --noconfirm --onedir --console --name die_frozen_smoke ^
         --collect-data dynamic_icon_engine ^
         --distpath <out>\\dist --workpath <out>\\build --specpath <out> tools\\frozen_smoke\\frozen_smoke.py

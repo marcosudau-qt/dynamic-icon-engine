@@ -9,7 +9,7 @@ Wer die Engine nur in eine Anwendung einbindet, beginnt mit dem
 [Anwenderhandbuch](../user-guide/index.md) bzw. dem [README](../../README.md); jede einzelne
 Klasse, Methode und jedes Format steht in der [Referenz](../reference/index.md).
 
-Stand: Quellbasis 0.2.1, lokal qualifizierter Kandidat, **nicht** veröffentlicht.
+Stand: Quellbasis 1.0.0, lokal qualifizierter Kandidat, **nicht** veröffentlicht.
 Lizenz: MIT (siehe [Lizenz und Provenienz](grafikset-provenienz.md#herkunft-und-rechte));
 die tatsächliche Veröffentlichung bleibt ein separater manueller Schritt.
 

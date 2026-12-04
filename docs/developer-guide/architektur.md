@@ -56,7 +56,7 @@ Importregeln prüft `test_core_imports_only_stdlib_pyside6_and_itself`
 Wie Windows Fenstericons in Taskleiste/Alt-Tab übernimmt und skaliert, liegt beim
 Betriebssystem; dafür gibt die Engine keine Zusage.
 
-## Bewusste Nicht-Ziele (Stand 0.2.1)
+## Bewusste Nicht-Ziele (Stand 1.0.0)
 
 - keine fachliche Abbildung Zustand → Farbe/Animation;
 - keine Formeditoren; Formen kommen aus Grafiksets oder dem festen `CircleProfile`;
