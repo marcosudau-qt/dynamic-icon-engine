@@ -1,0 +1,56 @@
+[build-system]
+# setuptools >= 77 is required for PEP 639 license expressions; it ships bdist_wheel itself.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-icon-engine"
+# Single source of truth: src/dynamic_icon_engine/_version.py (read statically by setuptools).
+dynamic = ["version"]
+description = "Neutral, reusable PySide6 component for dynamic (tray) icons with background opacity animation."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["PySide6>=6.8,<7"]
+# PEP 639: license expression plus the bundled licence file (wheel and sdist).
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "marcosudau-qt" }]
+keywords = ["pyside6", "qt", "icon", "tray", "system-tray", "animation"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: User Interfaces",
+]
+
+[project.urls]
+Homepage = "https://github.com/marcosudau-qt/dynamic-icon-engine"
+Repository = "https://github.com/marcosudau-qt/dynamic-icon-engine"
+Issues = "https://github.com/marcosudau-qt/dynamic-icon-engine/issues"
+Changelog = "https://github.com/marcosudau-qt/dynamic-icon-engine/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+dynamic-icon-testlab = "dynamic_icon_engine.testlab.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.dynamic]
+version = { attr = "dynamic_icon_engine._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dynamic_icon_engine*"]
+
+[tool.setuptools.package-data]
+"dynamic_icon_engine.resources" = ["default/*.png", "default/manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

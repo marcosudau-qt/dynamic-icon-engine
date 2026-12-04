@@ -1,0 +1,20 @@
+# sdist content. The wheel is defined by [tool.setuptools.package-data] in pyproject.toml.
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+recursive-include docs *.md *.json *.py *.png
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include scripts *.py *.txt
+recursive-include tools *.py
+recursive-include .github/workflows *.yml
+
+# Never ship private originals, working records, release scratch or environments.
+prune quellen
+prune arbeitsdateien
+prune private_referenz
+prune release_workspace
+prune .venv
+prune venv
+prune dist
+prune build
+prune frozen_build
+global-exclude __pycache__ *.py[cod] .env* *.log *.zip

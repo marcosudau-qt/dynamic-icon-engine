@@ -1,0 +1,84 @@
+{
+  "format": "dynamic-icon-engine.graphic-set",
+  "format_version": 1,
+  "name": "default",
+  "description": "Neutrales Standard-Grafikset: Symbol, optionale Erweiterungsebene und Freistellmaske.",
+  "safety_margin": 0.0625,
+  "layers": {
+    "symbol": {
+      "file": "symbol.png",
+      "sizes": {
+        "16": "symbol_16.png",
+        "20": "symbol_20.png",
+        "24": "symbol_24.png",
+        "32": "symbol_32.png"
+      }
+    },
+    "symbol_ext": {
+      "file": "symbol_ext.png",
+      "sizes": {
+        "16": "symbol_ext_16.png",
+        "20": "symbol_ext_20.png",
+        "24": "symbol_ext_24.png",
+        "32": "symbol_ext_32.png"
+      }
+    },
+    "symbol_ext_clearance": {
+      "file": "symbol_ext_clearance.png",
+      "sizes": {
+        "16": "symbol_ext_clearance_16.png",
+        "20": "symbol_ext_clearance_20.png",
+        "24": "symbol_ext_clearance_24.png",
+        "32": "symbol_ext_clearance_32.png"
+      }
+    }
+  },
+  "provenance": {
+    "tool": "tools/derive_default_graphic_set.py",
+    "note": "Eigene, selbst gestaltete Originalgrafik des Projekturhebers (MIT-freigegeben, siehe LICENSE); nur der Alphakanal wird verwendet. Die Originale bleiben privat und sind nicht Teil dieses Pakets; die SHA-256-Werte beziehen sich auf diese privaten Originale.",
+    "sources": {
+      "symbol": {
+        "file": "private-original-symbol.png",
+        "sha256": "96dcb25e3edfc7c942c75b79da52d185060de2a74e6a2912368aabcae0dda7f0"
+      },
+      "symbol_ext": {
+        "file": "private-original-symbol-ext.png",
+        "sha256": "1c3d3a5e29c9f8996a81e0dbf22370e6c867c32170d6784b51d3c6986714a9cb"
+      }
+    },
+    "common_alpha_bounds_px": [
+      305,
+      216,
+      643,
+      797
+    ],
+    "master_size_px": 512,
+    "master_gap_px": 20,
+    "tuned_sizes": {
+      "16": {
+        "symbol_thickening_px": 0.22,
+        "ext_thickening_px": 0.32,
+        "gap_px": 1.0,
+        "gap_one_sided": true
+      },
+      "20": {
+        "symbol_thickening_px": 0.18,
+        "ext_thickening_px": 0.28,
+        "gap_px": 1.0,
+        "gap_one_sided": true
+      },
+      "24": {
+        "symbol_thickening_px": 0.14,
+        "ext_thickening_px": 0.22,
+        "gap_px": 1.05,
+        "gap_one_sided": true
+      },
+      "32": {
+        "symbol_thickening_px": 0.08,
+        "ext_thickening_px": 0.12,
+        "gap_px": 1.1,
+        "gap_one_sided": false
+      }
+    }
+  }
+}

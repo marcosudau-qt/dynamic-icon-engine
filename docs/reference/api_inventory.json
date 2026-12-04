@@ -1,0 +1,1145 @@
+{
+  "schema": "dynamic-icon-engine.api-inventory",
+  "schema_version": 1,
+  "package": "dynamic_icon_engine",
+  "source_version": "0.2.1",
+  "source_baseline_commit": "56118ab7f0db72a07d3f0d71a1b9676814e924f0",
+  "status_levels": {
+    "public": "in dynamic_icon_engine.__all__; dokumentierter Vertrag dieser Version",
+    "submodule": "ohne Unterstrich im Submodul importierbar, nicht in __all__; Wert dokumentiert, keine Stabilitätszusage",
+    "internal": "Implementierungsdetail ohne Unterstrich; nur für Werkzeuge/Tests, kann sich jederzeit ändern",
+    "demo": "Testlabor dynamic_icon_engine.testlab; Demonstration, kein API-Vertrag",
+    "data": "mitgelieferte Laufzeitressourcen"
+  },
+  "modules": {
+    "dynamic_icon_engine": {
+      "status": "public",
+      "doc": "index.md"
+    },
+    "dynamic_icon_engine.appearance": {
+      "status": "submodule",
+      "doc": "appearance.md"
+    },
+    "dynamic_icon_engine.animation": {
+      "status": "submodule",
+      "doc": "animation.md"
+    },
+    "dynamic_icon_engine.graphic_set": {
+      "status": "submodule",
+      "doc": "graphic-set.md"
+    },
+    "dynamic_icon_engine.renderer": {
+      "status": "submodule",
+      "doc": "renderer.md"
+    },
+    "dynamic_icon_engine.controller": {
+      "status": "submodule",
+      "doc": "controller.md"
+    },
+    "dynamic_icon_engine.errors": {
+      "status": "submodule",
+      "doc": "errors.md"
+    },
+    "dynamic_icon_engine._version": {
+      "status": "internal",
+      "doc": "index.md"
+    },
+    "dynamic_icon_engine.resources": {
+      "status": "data",
+      "doc": "manifest-format.md"
+    },
+    "dynamic_icon_engine.testlab": {
+      "status": "demo",
+      "doc": "testlab.md"
+    },
+    "dynamic_icon_engine.testlab.__main__": {
+      "status": "demo",
+      "doc": "testlab.md"
+    },
+    "dynamic_icon_engine.testlab.palette": {
+      "status": "demo",
+      "doc": "testlab.md"
+    },
+    "dynamic_icon_engine.testlab.window": {
+      "status": "demo",
+      "doc": "testlab.md"
+    }
+  },
+  "symbols": [
+    {
+      "name": "__version__",
+      "module": "dynamic_icon_engine._version",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "index.md#__version__",
+      "annotation": null
+    },
+    {
+      "name": "AnimationDefinition",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#animationdefinition",
+      "bases": [],
+      "dataclass": true,
+      "members": {
+        "min_opacity": {
+          "kind": "field",
+          "annotation": "float",
+          "default": "0.5"
+        },
+        "max_opacity": {
+          "kind": "field",
+          "annotation": "float",
+          "default": "1.0"
+        },
+        "period_ms": {
+          "kind": "field",
+          "annotation": "int",
+          "default": "1000"
+        },
+        "transition": {
+          "kind": "field",
+          "annotation": "str",
+          "default": "'smooth'"
+        },
+        "repetitions": {
+          "kind": "field",
+          "annotation": "int | None",
+          "default": "None"
+        },
+        "hold_max_ms": {
+          "kind": "field",
+          "annotation": "int",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "name": "AnimationRegistry",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#animationregistry",
+      "bases": [],
+      "dataclass": false,
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "definitions",
+              "kind": "positional_or_keyword",
+              "annotation": "Mapping[str, AnimationDefinition] | None",
+              "default": "None"
+            },
+            {
+              "name": "include_generic_presets",
+              "kind": "keyword_only",
+              "annotation": "bool",
+              "default": "True"
+            }
+          ],
+          "returns": "None"
+        },
+        "register": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "annotation": "str",
+              "default": null
+            },
+            {
+              "name": "definition",
+              "kind": "positional_or_keyword",
+              "annotation": "AnimationDefinition",
+              "default": null
+            },
+            {
+              "name": "replace",
+              "kind": "keyword_only",
+              "annotation": "bool",
+              "default": "False"
+            }
+          ],
+          "returns": "None"
+        },
+        "unregister": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "annotation": "str",
+              "default": null
+            }
+          ],
+          "returns": "None"
+        },
+        "get": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "annotation": "str",
+              "default": null
+            }
+          ],
+          "returns": "AnimationDefinition | None"
+        },
+        "__contains__": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "name",
+              "kind": "positional_or_keyword",
+              "annotation": "object",
+              "default": null
+            }
+          ],
+          "returns": "bool"
+        },
+        "names": {
+          "kind": "method",
+          "params": [],
+          "returns": "tuple[str, ...]"
+        }
+      }
+    },
+    {
+      "name": "AnimationSample",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#animationsample",
+      "bases": [
+        "NamedTuple"
+      ],
+      "dataclass": false,
+      "members": {
+        "opacity": {
+          "kind": "class_attribute",
+          "annotation": "float",
+          "default": null
+        },
+        "finished": {
+          "kind": "class_attribute",
+          "annotation": "bool",
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "GENERIC_PRESETS",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#generic_presets",
+      "annotation": "Mapping[str, AnimationDefinition]",
+      "presets": {
+        "pulse_slow": {
+          "min_opacity": "0.2",
+          "max_opacity": "1.0",
+          "period_ms": "2800",
+          "transition": "TRANSITION_SMOOTH",
+          "repetitions": "None",
+          "hold_max_ms": "240"
+        },
+        "blink_fast": {
+          "min_opacity": "0.4",
+          "max_opacity": "1.0",
+          "period_ms": "600",
+          "transition": "TRANSITION_STEP",
+          "repetitions": "None",
+          "hold_max_ms": "0"
+        },
+        "blink_triple": {
+          "min_opacity": "0.25",
+          "max_opacity": "1.0",
+          "period_ms": "400",
+          "transition": "TRANSITION_STEP",
+          "repetitions": "3",
+          "hold_max_ms": "0"
+        }
+      }
+    },
+    {
+      "name": "TRANSITION_SMOOTH",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#transition_smooth-transition_step",
+      "annotation": null,
+      "value": "'smooth'"
+    },
+    {
+      "name": "TRANSITION_STEP",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#transition_smooth-transition_step",
+      "annotation": null,
+      "value": "'step'"
+    },
+    {
+      "name": "next_update_delay_ms",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#next_update_delay_ms",
+      "params": [
+        {
+          "name": "definition",
+          "kind": "positional_or_keyword",
+          "annotation": "AnimationDefinition",
+          "default": null
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "positional_or_keyword",
+          "annotation": "float",
+          "default": null
+        },
+        {
+          "name": "frame_interval_ms",
+          "kind": "positional_or_keyword",
+          "annotation": "int",
+          "default": null
+        }
+      ],
+      "returns": "float | None"
+    },
+    {
+      "name": "sample_animation",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#sample_animation",
+      "params": [
+        {
+          "name": "definition",
+          "kind": "positional_or_keyword",
+          "annotation": "AnimationDefinition",
+          "default": null
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "positional_or_keyword",
+          "annotation": "float",
+          "default": null
+        }
+      ],
+      "returns": "AnimationSample"
+    },
+    {
+      "name": "total_duration_ms",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#total_duration_ms",
+      "params": [
+        {
+          "name": "definition",
+          "kind": "positional_or_keyword",
+          "annotation": "AnimationDefinition",
+          "default": null
+        }
+      ],
+      "returns": "int | None"
+    },
+    {
+      "name": "validate_animation_definition",
+      "module": "dynamic_icon_engine.animation",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "animation.md#validate_animation_definition",
+      "params": [
+        {
+          "name": "definition",
+          "kind": "positional_or_keyword",
+          "annotation": "object",
+          "default": null
+        }
+      ],
+      "returns": "AnimationDefinition"
+    },
+    {
+      "name": "ANIMATION_NONE",
+      "module": "dynamic_icon_engine.appearance",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "appearance.md#animation_none",
+      "annotation": null,
+      "value": "'none'"
+    },
+    {
+      "name": "IconAppearance",
+      "module": "dynamic_icon_engine.appearance",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "appearance.md#iconappearance",
+      "bases": [],
+      "dataclass": true,
+      "members": {
+        "background_color": {
+          "kind": "field",
+          "annotation": "str",
+          "default": null
+        },
+        "symbol_color": {
+          "kind": "field",
+          "annotation": "str",
+          "default": null
+        },
+        "symbol_ext": {
+          "kind": "field",
+          "annotation": "bool",
+          "default": "False"
+        },
+        "animation": {
+          "kind": "field",
+          "annotation": "str",
+          "default": "'none'"
+        }
+      }
+    },
+    {
+      "name": "normalize_hex_color",
+      "module": "dynamic_icon_engine.appearance",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "appearance.md#normalize_hex_color",
+      "params": [
+        {
+          "name": "value",
+          "kind": "positional_or_keyword",
+          "annotation": "object",
+          "default": null
+        },
+        {
+          "name": "field",
+          "kind": "keyword_only",
+          "annotation": "str",
+          "default": "'color'"
+        }
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "IconController",
+      "module": "dynamic_icon_engine.controller",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "controller.md#iconcontroller",
+      "bases": [
+        "QObject"
+      ],
+      "dataclass": false,
+      "members": {
+        "iconChanged": {
+          "kind": "signal",
+          "args": [
+            "QIcon"
+          ]
+        },
+        "animationFinished": {
+          "kind": "signal",
+          "args": []
+        },
+        "__init__": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "graphic_set",
+              "kind": "positional_or_keyword",
+              "annotation": "GraphicSet | None",
+              "default": "None"
+            },
+            {
+              "name": "renderer",
+              "kind": "keyword_only",
+              "annotation": "IconRenderer | None",
+              "default": "None"
+            },
+            {
+              "name": "registry",
+              "kind": "keyword_only",
+              "annotation": "AnimationRegistry | None",
+              "default": "None"
+            },
+            {
+              "name": "frame_interval_ms",
+              "kind": "keyword_only",
+              "annotation": "int",
+              "default": "DEFAULT_FRAME_INTERVAL_MS"
+            },
+            {
+              "name": "clock",
+              "kind": "keyword_only",
+              "annotation": "Callable[[], float] | None",
+              "default": "None"
+            },
+            {
+              "name": "parent",
+              "kind": "keyword_only",
+              "annotation": "QObject | None",
+              "default": "None"
+            }
+          ],
+          "returns": "None"
+        },
+        "renderer": {
+          "kind": "property",
+          "returns": "IconRenderer"
+        },
+        "registry": {
+          "kind": "property",
+          "returns": "AnimationRegistry"
+        },
+        "appearance": {
+          "kind": "property",
+          "returns": "IconAppearance | None"
+        },
+        "background_opacity": {
+          "kind": "property",
+          "returns": "float"
+        },
+        "is_animating": {
+          "kind": "property",
+          "returns": "bool"
+        },
+        "is_disposed": {
+          "kind": "property",
+          "returns": "bool"
+        },
+        "active_definition": {
+          "kind": "property",
+          "returns": "AnimationDefinition | None"
+        },
+        "icon": {
+          "kind": "method",
+          "params": [],
+          "returns": "QIcon"
+        },
+        "set_appearance": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "appearance",
+              "kind": "positional_or_keyword",
+              "annotation": "IconAppearance",
+              "default": null
+            }
+          ],
+          "returns": "bool"
+        },
+        "replay": {
+          "kind": "method",
+          "params": [],
+          "returns": "bool"
+        },
+        "stop_animation": {
+          "kind": "method",
+          "params": [],
+          "returns": "bool"
+        },
+        "dispose": {
+          "kind": "method",
+          "params": [],
+          "returns": "None"
+        }
+      }
+    },
+    {
+      "name": "DynamicIconEngineError",
+      "module": "dynamic_icon_engine.errors",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "errors.md#dynamiciconengineerror",
+      "bases": [
+        "Exception"
+      ],
+      "dataclass": false,
+      "members": {}
+    },
+    {
+      "name": "GraphicSetError",
+      "module": "dynamic_icon_engine.errors",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "errors.md#graphicseterror",
+      "bases": [
+        "DynamicIconEngineError"
+      ],
+      "dataclass": false,
+      "members": {}
+    },
+    {
+      "name": "InvalidAnimationError",
+      "module": "dynamic_icon_engine.errors",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "errors.md#invalidanimationerror",
+      "bases": [
+        "DynamicIconEngineError",
+        "ValueError"
+      ],
+      "dataclass": false,
+      "members": {}
+    },
+    {
+      "name": "InvalidAppearanceError",
+      "module": "dynamic_icon_engine.errors",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "errors.md#invalidappearanceerror",
+      "bases": [
+        "DynamicIconEngineError",
+        "ValueError"
+      ],
+      "dataclass": false,
+      "members": {}
+    },
+    {
+      "name": "GraphicSet",
+      "module": "dynamic_icon_engine.graphic_set",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "graphic-set.md#graphicset",
+      "bases": [],
+      "dataclass": false,
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "symbol",
+              "kind": "positional_or_keyword",
+              "annotation": "QImage",
+              "default": null
+            },
+            {
+              "name": "symbol_ext",
+              "kind": "positional_or_keyword",
+              "annotation": "QImage | None",
+              "default": "None"
+            },
+            {
+              "name": "symbol_ext_clearance",
+              "kind": "positional_or_keyword",
+              "annotation": "QImage | None",
+              "default": "None"
+            },
+            {
+              "name": "name",
+              "kind": "keyword_only",
+              "annotation": "str",
+              "default": "'custom'"
+            },
+            {
+              "name": "safety_margin",
+              "kind": "keyword_only",
+              "annotation": "float",
+              "default": "DEFAULT_SAFETY_MARGIN"
+            },
+            {
+              "name": "size_masks",
+              "kind": "keyword_only",
+              "annotation": "Mapping[str, Mapping[int, QImage]] | None",
+              "default": "None"
+            },
+            {
+              "name": "description",
+              "kind": "keyword_only",
+              "annotation": "str",
+              "default": "''"
+            }
+          ],
+          "returns": "None"
+        },
+        "name": {
+          "kind": "property",
+          "returns": "str"
+        },
+        "description": {
+          "kind": "property",
+          "returns": "str"
+        },
+        "has_symbol_ext": {
+          "kind": "property",
+          "returns": "bool"
+        },
+        "has_symbol_ext_clearance": {
+          "kind": "property",
+          "returns": "bool"
+        },
+        "safety_margin": {
+          "kind": "property",
+          "returns": "float"
+        },
+        "source_size": {
+          "kind": "property",
+          "returns": "tuple[int, int]"
+        },
+        "content_bounds": {
+          "kind": "property",
+          "returns": "tuple[int, int, int, int]"
+        },
+        "tuned_sizes": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "layer",
+              "kind": "positional_or_keyword",
+              "annotation": "str",
+              "default": "LAYER_SYMBOL"
+            }
+          ],
+          "returns": "tuple[int, ...]"
+        },
+        "layer_mask": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "layer",
+              "kind": "positional_or_keyword",
+              "annotation": "str",
+              "default": null
+            },
+            {
+              "name": "size",
+              "kind": "positional_or_keyword",
+              "annotation": "int",
+              "default": null
+            }
+          ],
+          "returns": "QImage"
+        },
+        "foreground_mask": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "size",
+              "kind": "positional_or_keyword",
+              "annotation": "int",
+              "default": null
+            },
+            {
+              "name": "symbol_ext",
+              "kind": "positional_or_keyword",
+              "annotation": "bool",
+              "default": null
+            }
+          ],
+          "returns": "QImage"
+        },
+        "load": {
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "location",
+              "kind": "positional_or_keyword",
+              "annotation": "str | os.PathLike[str] | _Readable",
+              "default": null
+            }
+          ],
+          "returns": "'GraphicSet'"
+        },
+        "load_default": {
+          "kind": "classmethod",
+          "params": [],
+          "returns": "'GraphicSet'"
+        }
+      }
+    },
+    {
+      "name": "LAYER_SYMBOL",
+      "module": "dynamic_icon_engine.graphic_set",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "graphic-set.md#layer_symbol-layer_symbol_ext-layer_symbol_ext_clearance",
+      "annotation": null,
+      "value": "'symbol'"
+    },
+    {
+      "name": "LAYER_SYMBOL_EXT",
+      "module": "dynamic_icon_engine.graphic_set",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "graphic-set.md#layer_symbol-layer_symbol_ext-layer_symbol_ext_clearance",
+      "annotation": null,
+      "value": "'symbol_ext'"
+    },
+    {
+      "name": "LAYER_SYMBOL_EXT_CLEARANCE",
+      "module": "dynamic_icon_engine.graphic_set",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "graphic-set.md#layer_symbol-layer_symbol_ext-layer_symbol_ext_clearance",
+      "annotation": null,
+      "value": "'symbol_ext_clearance'"
+    },
+    {
+      "name": "default_graphic_set_location",
+      "module": "dynamic_icon_engine.graphic_set",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "graphic-set.md#default_graphic_set_location",
+      "params": [],
+      "returns": "Any"
+    },
+    {
+      "name": "CircleProfile",
+      "module": "dynamic_icon_engine.renderer",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "renderer.md#circleprofile",
+      "bases": [],
+      "dataclass": true,
+      "members": {
+        "border_color": {
+          "kind": "field",
+          "annotation": "str | None",
+          "default": "None"
+        },
+        "border_width": {
+          "kind": "field",
+          "annotation": "int",
+          "default": "1"
+        }
+      }
+    },
+    {
+      "name": "DEFAULT_SIZES",
+      "module": "dynamic_icon_engine.renderer",
+      "kind": "constant",
+      "status": "public",
+      "exported": true,
+      "doc": "renderer.md#default_sizes",
+      "annotation": "tuple[int, ...]",
+      "value": "(16, 20, 24, 32, 48, 64, 128, 256)"
+    },
+    {
+      "name": "IconRenderer",
+      "module": "dynamic_icon_engine.renderer",
+      "kind": "class",
+      "status": "public",
+      "exported": true,
+      "doc": "renderer.md#iconrenderer",
+      "bases": [],
+      "dataclass": false,
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "graphic_set",
+              "kind": "positional_or_keyword",
+              "annotation": "GraphicSet | None",
+              "default": "None"
+            },
+            {
+              "name": "sizes",
+              "kind": "keyword_only",
+              "annotation": "Iterable[int]",
+              "default": "DEFAULT_SIZES"
+            },
+            {
+              "name": "max_cached_icons",
+              "kind": "keyword_only",
+              "annotation": "int",
+              "default": "DEFAULT_MAX_CACHED_ICONS"
+            },
+            {
+              "name": "profile",
+              "kind": "keyword_only",
+              "annotation": "CircleProfile | None",
+              "default": "None"
+            }
+          ],
+          "returns": "None"
+        },
+        "graphic_set": {
+          "kind": "property",
+          "returns": "GraphicSet | None"
+        },
+        "sizes": {
+          "kind": "property",
+          "returns": "tuple[int, ...]"
+        },
+        "max_cached_icons": {
+          "kind": "property",
+          "returns": "int"
+        },
+        "cached_icon_count": {
+          "kind": "property",
+          "returns": "int"
+        },
+        "clear_cache": {
+          "kind": "method",
+          "params": [],
+          "returns": "None"
+        },
+        "validate": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "appearance",
+              "kind": "positional_or_keyword",
+              "annotation": "IconAppearance",
+              "default": null
+            }
+          ],
+          "returns": "IconAppearance"
+        },
+        "render_image": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "appearance",
+              "kind": "positional_or_keyword",
+              "annotation": "IconAppearance",
+              "default": null
+            },
+            {
+              "name": "size",
+              "kind": "positional_or_keyword",
+              "annotation": "int",
+              "default": null
+            },
+            {
+              "name": "background_opacity",
+              "kind": "keyword_only",
+              "annotation": "float",
+              "default": "1.0"
+            }
+          ],
+          "returns": "QImage"
+        },
+        "render_icon": {
+          "kind": "method",
+          "params": [
+            {
+              "name": "appearance",
+              "kind": "positional_or_keyword",
+              "annotation": "IconAppearance",
+              "default": null
+            },
+            {
+              "name": "background_opacity",
+              "kind": "keyword_only",
+              "annotation": "float",
+              "default": "1.0"
+            },
+            {
+              "name": "cache",
+              "kind": "keyword_only",
+              "annotation": "bool",
+              "default": "True"
+            }
+          ],
+          "returns": "QIcon"
+        }
+      }
+    },
+    {
+      "name": "opacity_to_alpha",
+      "module": "dynamic_icon_engine.renderer",
+      "kind": "function",
+      "status": "public",
+      "exported": true,
+      "doc": "renderer.md#opacity_to_alpha",
+      "params": [
+        {
+          "name": "opacity",
+          "kind": "positional_or_keyword",
+          "annotation": "float",
+          "default": null
+        }
+      ],
+      "returns": "int"
+    }
+  ],
+  "submodule_names": {
+    "dynamic_icon_engine.animation.TRANSITIONS": {
+      "status": "submodule",
+      "doc": "animation.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.appearance.hex_to_rgb": {
+      "status": "internal",
+      "doc": "appearance.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.appearance.normalize_appearance_colors": {
+      "status": "internal",
+      "doc": "appearance.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.controller.DEFAULT_FRAME_INTERVAL_MS": {
+      "status": "submodule",
+      "doc": "controller.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.controller.MIN_FRAME_INTERVAL_MS": {
+      "status": "submodule",
+      "doc": "controller.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.DEFAULT_SAFETY_MARGIN": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.LAYERS": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.MANIFEST_FILE": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.MANIFEST_FORMAT": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.MANIFEST_FORMAT_VERSION": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.MAX_SAFETY_MARGIN": {
+      "status": "submodule",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.alpha_bounds": {
+      "status": "internal",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.alpha_values": {
+      "status": "internal",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.place_mask": {
+      "status": "internal",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.graphic_set.safety_margin_px": {
+      "status": "internal",
+      "doc": "graphic-set.md#nicht-exportierte-modulnamen"
+    },
+    "dynamic_icon_engine.renderer.DEFAULT_MAX_CACHED_ICONS": {
+      "status": "submodule",
+      "doc": "renderer.md#nicht-exportierte-modulnamen"
+    }
+  },
+  "formats": {
+    "graphic_set_manifest": {
+      "doc": "manifest-format.md",
+      "constants": {
+        "MANIFEST_FILE": "'manifest.json'",
+        "MANIFEST_FORMAT": "'dynamic-icon-engine.graphic-set'",
+        "MANIFEST_FORMAT_VERSION": "1",
+        "LAYERS": "(LAYER_SYMBOL, LAYER_SYMBOL_EXT, LAYER_SYMBOL_EXT_CLEARANCE)",
+        "DEFAULT_SAFETY_MARGIN": "1.0 / 16.0",
+        "MAX_SAFETY_MARGIN": "0.25"
+      },
+      "read_keys": [
+        "format",
+        "format_version",
+        "name",
+        "description",
+        "safety_margin",
+        "layers",
+        "file",
+        "sizes"
+      ],
+      "ignored_keys": [
+        "provenance"
+      ],
+      "keys_in_default_set": [
+        "format",
+        "format_version",
+        "name",
+        "description",
+        "safety_margin",
+        "layers",
+        "provenance"
+      ],
+      "default_set_files": [
+        "manifest.json",
+        "symbol.png",
+        "symbol_16.png",
+        "symbol_20.png",
+        "symbol_24.png",
+        "symbol_32.png",
+        "symbol_ext.png",
+        "symbol_ext_16.png",
+        "symbol_ext_20.png",
+        "symbol_ext_24.png",
+        "symbol_ext_32.png",
+        "symbol_ext_clearance.png",
+        "symbol_ext_clearance_16.png",
+        "symbol_ext_clearance_20.png",
+        "symbol_ext_clearance_24.png",
+        "symbol_ext_clearance_32.png"
+      ]
+    }
+  },
+  "testlab": {
+    "doc": "testlab.md",
+    "cli_options": [
+      {
+        "flags": [
+          "--color-scheme"
+        ],
+        "choices": "('system', 'light', 'dark')",
+        "default": "'system'"
+      },
+      {
+        "flags": [
+          "--smoke"
+        ],
+        "action": "'store_true'"
+      },
+      {
+        "flags": [
+          "--screenshot"
+        ],
+        "type": "Path"
+      },
+      {
+        "flags": [
+          "--duration-ms"
+        ],
+        "default": "250",
+        "type": "int"
+      }
+    ],
+    "console_scripts": {
+      "dynamic-icon-testlab": "dynamic_icon_engine.testlab.__main__:main"
+    }
+  },
+  "pending_link_targets": []
+}

@@ -1,0 +1,7 @@
+# Exact versions of the build/check tools used by CI and the release workflow.
+# Not runtime or test dependencies of the package (those live in pyproject.toml).
+# Checked against PyPI on 2026-12-03; update deliberately and together.
+build==1.6.1
+twine==7.0.0
+check-jsonschema==0.40.0
+PyYAML==6.0.4

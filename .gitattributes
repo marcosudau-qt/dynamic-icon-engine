@@ -1,0 +1,6 @@
+# Binary markers only. Deliberately no "text"/"eol" rules: existing files are kept
+# byte-identical (no line-ending renormalization of the qualified runtime package).
+*.png binary
+*.ico binary
+*.whl binary
+*.zip binary
